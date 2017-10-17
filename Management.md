@@ -30,3 +30,12 @@ Restart docker :
 
 Reload images :  
 >docker save -o d:\basefarm\docker.bck  
+
+#Service Fabric Cluster
+## Stop / Start Services
+>Stop-Service FabricHostSvc  
+>Start-Service FabricHostSvc  
+## Local Folders
+### Move to new location (with dev cluster)
+> cd C:\Program Files\Microsoft SDKs\Service Fabric\ClusterSetup  
+>.\DevClusterSetup.ps1 -PathToClusterDataRoot D:\Basefarm\SfDevCluster\data -PathToClusterLogRoot D:\Basefarm\SfDevCluster\logs
