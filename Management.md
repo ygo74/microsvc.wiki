@@ -9,6 +9,8 @@ Windows : Move local folders
 Save current docker images :
 >docker save -o d:\basefarm\docker.bck  
 
+**Don't copy file. Too much files, path too long**
+
 Stop docker :  
 >Stop-service docker  
 >Stop-service com.docker.service
