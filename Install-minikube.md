@@ -16,6 +16,11 @@ to enable remote cluster Management
 => Rename the file in minkube.exe and copy it in d:\devel\minikube
 => Add it to System Path
 
+## Hyper-v Virtual Switch
+
+## Start minikube
+minikube.exe start --kubernetes-version="v1.8.0" --vm-driver="hyperv" --memory=1024 --hyperv-virtual-switch="K8_Switch" --v=7 --alsologtostderr
+
 
 
 
