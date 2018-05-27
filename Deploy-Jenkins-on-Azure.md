@@ -19,3 +19,7 @@ SSH Keys are generated in the local user %HOMEPATH%\.ssh
   
 Retrieve Ip Adress :  
 `az vm show --resource-group ResourceGroupJenkinsCI --name JenkinsCI01 -d --query [publicIps] --o tsv`
+
+Jenkins unlock password : > sudo cat /var/lib/jenkins/secrets/initialAdminPassword  
+
+ 
