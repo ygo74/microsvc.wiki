@@ -10,4 +10,6 @@ cloud-init-jenkins.yml file is in ContinuousIntegration
 >   --image UbuntuLTS \
 >   --admin-username azureuser \
 >   --generate-ssh-keys \
->   --custom-data cloud-init-jenkins.yml
+>   --custom-data cloud-init-jenkins.yml  
+  
+SSH Keys are generated in the local user %HOMEPATH%\.ssh  
