@@ -4,11 +4,12 @@
 Have an Azure subscription :)
 
 
-## Service for PowerShell Automation
+## Service for PowerShell scripts
 Source : [Create an Azure service principal with Azure PowerShell](https://docs.microsoft.com/fr-fr/powershell/azure/create-azure-service-principal-azureps?view=azurermps-6.2.0)  
 
 ### Create an Application
-`New-AzureRmADApplication -DisplayName "MESF_Powershell" -HomePage "https://github.com/ygo74" -Id
+`PowerShell
+New-AzureRmADApplication -DisplayName "MESF_Powershell" -HomePage "https://github.com/ygo74" -Id
 entifierUris "http://MESF_Powershell"`
 
 ### Create Service Principal Name
