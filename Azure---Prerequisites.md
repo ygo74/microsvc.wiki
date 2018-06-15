@@ -41,9 +41,12 @@ $currentContext = Get-AzureRmContext
 $cred = new-object -typename System.Management.Automation.PSCredential `
      -argumentlist $mesf_Application.ApplicationId, $SecurePassword
 
-Connect-AzureRmAccount -Credential $cred -ServicePrincipal -TenantId $currentContext.Tenant  
+Connect-AzureRmAccount -Credential $cred -ServicePrincipal `
+                       -TenantId $currentContext.Tenant  
+
 ```  
-  
+
+### Save the context  
 
 ## Service For ACR
 Source :  
