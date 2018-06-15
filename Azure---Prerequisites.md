@@ -35,7 +35,15 @@ $securePassword = ConvertTo-SecureString -Force -AsPlainText -String $password
 New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId `
                               -Password $securePassword
 
-```
+#Connect with the service principal
+$currentContext = Get-AzureRmContext
+
+$cred = new-object -typename System.Management.Automation.PSCredential `
+     -argumentlist $mesf_Application.ApplicationId, $SecurePassword
+
+Connect-AzureRmAccount -Credential $cred -ServicePrincipal -TenantId $currentContext.Tenant  
+```  
+  
 
 ## Service For ACR
 Source :  
