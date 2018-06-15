@@ -28,7 +28,9 @@ $password = [System.Web.Security.Membership]::GeneratePassword(16,3)
 $securePassword = ConvertTo-SecureString -Force -AsPlainText -String $password  
 
 #Create the principal
-New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId -Password $securePassword
+New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId `
+                              -Password $securePassword
+
 ```
 
 ## Service For ACR
