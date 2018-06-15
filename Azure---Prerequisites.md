@@ -11,8 +11,9 @@ Source : [Create an Azure service principal with Azure PowerShell](https://docs.
 
 ```powerShell
 #Create a specific Application
-New-AzureRmADApplication -DisplayName "MESF_Powershell" -HomePage "https://github.com/ygo74" -Id
-entifierUris "http://MESF_Powershell"  
+New-AzureRmADApplication -DisplayName "MESF_Powershell" `
+                         -HomePage "https://github.com/ygo74" `
+                         -IdentifierUris "http://MESF_Powershell"  
 ```
 
 ### Create Service Principal Name
