@@ -12,9 +12,18 @@ Source : [Create an Azure service principal with Azure PowerShell](https://docs.
 entifierUris "http://MESF_Powershell"`
 
 ### Create Service Principal Name
-```
-test  
-test2
+
+```powershell
+#Get the application  
+$mesf_Application = Get-AzureRmADApplication -IdentifierUri http://MESF_Powershell  
+
+#Generate password  
+Add-Type -Assembly System.Web  
+$password = [System.Web.Security.Membership]::GeneratePassword(16,3)  
+$securePassword = ConvertTo-SecureString -Force -AsPlainText -String $password  
+
+#Create the principal
+New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId -Password $securePassword
 ```
 
 ## Service For ACR
