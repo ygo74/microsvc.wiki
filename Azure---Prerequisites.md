@@ -3,9 +3,10 @@
 ## Prerequisites
 Have an Azure subscription :)
 
-|Service Principal|Application|Goal|
-|PowerShell Scripting|MESF_Powershell|Execute PowerShell Scripting without interactive login|
-|Container Registry|mesf.acr|Connect to Azure Container Registry from others Tools|
+| Service Principal | Application | Goal |
+| ----------------- | ----------- | ---- |
+| PowerShell Scripting | MESF_Powershell | Execute PowerShell Scripting without interactive login |
+| Container Registry | mesf.acr | Connect to Azure Container Registry from others Tools |
 
 ## Service for PowerShell scripts
 Source : [Create an Azure service principal with Azure PowerShell](https://docs.microsoft.com/fr-fr/powershell/azure/create-azure-service-principal-azureps?view=azurermps-6.2.0)  
