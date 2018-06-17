@@ -32,8 +32,8 @@ $password = [System.Web.Security.Membership]::GeneratePassword(16,3)
 $securePassword = ConvertTo-SecureString -Force -AsPlainText -String $password  
 
 #Create the principal
-New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId `
-                              -Password $securePassword
+$mesf_Application_sp = New-AzureRmADServicePrincipal -ApplicationId $mesf_Application.ApplicationId `
+                                                     -Password $securePassword
 
 #Connect with the service principal
 $currentContext = Get-AzureRmContext
@@ -41,12 +41,29 @@ $currentContext = Get-AzureRmContext
 $cred = new-object -typename System.Management.Automation.PSCredential `
      -argumentlist $mesf_Application.ApplicationId, $SecurePassword
 
-Connect-AzureRmAccount -Credential $cred -ServicePrincipal `
-                       -TenantId $currentContext.Tenant  
 
 ```  
 
+### Assign a role (Mandatory)
+```
+$mesf_Application_sp = Get-AzureRmADServicePrincipal -ServicePrincipalName "http://MESF_Powershell"  
+
+New-AzureRmRoleAssignment -ResourceGroupName MESF `
+                          -ObjectId $mesf_Application_sp.Id `
+                          -RoleDefinitionName Contributor  
+
+```  
+
+
 ### Save the context  
+```
+Connect-AzureRmAccount -Credential $cred -ServicePrincipal `
+                       -TenantId $currentContext.Tenant  
+
+Enable-AzureRmContextAutosave  
+
+
+```  
 
 ## Service For ACR
 Source :  
