@@ -5,5 +5,5 @@
 ## From Windows 10 computer
 * Open command Dos
 * Execute Bash
-* Execute Following command
-`ssh-keygen -t rsa -b 2048 -f ~/.ssh/.azureuser`
+* Execute Following command  
+`ssh-keygen -t rsa -b 2048 -f ~/.ssh/.azureuser -C "azureuser"`
